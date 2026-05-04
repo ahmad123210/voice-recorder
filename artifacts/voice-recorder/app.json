@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Voice Recorder",
-    "slug": "voice-recorder",
+    "name": "SmartRecord",
+    "slug": "smartrecord",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "voice-recorder",
+    "scheme": "smartrecord",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
@@ -17,10 +17,14 @@
       "supportsTablet": false,
       "infoPlist": {
         "NSMicrophoneUsageDescription": "Voice Recorder needs microphone access to record audio."
-      }
+      },
+      "bundleIdentifier": "com.smartrecord.app"
     },
     "android": {
-      "permissions": ["android.permission.RECORD_AUDIO"]
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.smartrecord.app"
     },
     "web": {
       "favicon": "./assets/images/icon.png"
