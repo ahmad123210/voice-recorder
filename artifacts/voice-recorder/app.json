@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "SmartRecord",
-    "slug": "smartrecord",
+    "name": "Voice Recorder",
+    "slug": "voice-recorder",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "smartrecord",
+    "scheme": "voice-recorder",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
@@ -15,16 +15,23 @@
     },
     "ios": {
       "supportsTablet": false,
+      "bundleIdentifier": "com.ahmad.voicerecorder",
       "infoPlist": {
         "NSMicrophoneUsageDescription": "Voice Recorder needs microphone access to record audio."
-      },
-      "bundleIdentifier": "com.smartrecord.app"
+      }
     },
     "android": {
+      "package": "com.ahmad.voicerecorder",
+      "versionCode": 1,
       "permissions": [
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
       ],
-      "package": "com.smartrecord.app"
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#0F0D13"
+      }
     },
     "web": {
       "favicon": "./assets/images/icon.png"
@@ -48,6 +55,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
     }
   }
 }
