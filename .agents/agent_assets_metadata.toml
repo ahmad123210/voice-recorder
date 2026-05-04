@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "2vaNfCpnT7be5kCTbn85I"
+uri = "file://artifacts/voice-recorder/assets/images/icon.png"
+type = "image"
+title = "generated_image"
