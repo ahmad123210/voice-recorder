@@ -17,6 +17,7 @@ import { useRecording } from '@/context/RecordingContext';
 import Waveform from '@/components/Waveform';
 import SensitivitySlider from '@/components/SensitivitySlider';
 import TimerPicker from '@/components/TimerPicker';
+import DeveloperBadge from '@/components/DeveloperBadge';
 
 function formatDuration(ms: number): string {
   const s = Math.floor(ms / 1000);
@@ -331,6 +332,8 @@ export default function RecorderScreen() {
             Smart Detect starts recording when audio exceeds the threshold and stops 1.5s after silence.
           </Text>
         )}
+
+        <DeveloperBadge />
       </ScrollView>
     </View>
   );
