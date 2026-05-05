@@ -9,10 +9,12 @@ interface Props {
   barCount?: number;
 }
 
+// Noise floor at -55 dBFS — anything below appears as flat bars (silence)
 function normalizeDb(db: number): number {
-  const min = -80;
+  const noiseFloor = -55;
   const max = -5;
-  return Math.max(0.04, Math.min(1, (db - min) / (max - min)));
+  if (db <= noiseFloor) return 0.03;
+  return Math.max(0.03, Math.min(1, (db - noiseFloor) / (max - noiseFloor)));
 }
 
 export default function Waveform({ history, state, barCount = 48 }: Props) {

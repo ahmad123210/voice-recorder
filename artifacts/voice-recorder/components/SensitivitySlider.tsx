@@ -51,7 +51,9 @@ export default function SensitivitySlider({
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={[styles.label, { color: colors.mutedForeground }]}>{label}</Text>
-        <Text style={[styles.value, { color: colors.primary }]}>{value} dB</Text>
+        <Text style={[styles.value, { color: colors.primary }]}>
+          {Math.round((1 - (value - min) / (max - min)) * 100)}% sensitive
+        </Text>
       </View>
       <View
         style={[styles.track, { backgroundColor: colors.border }]}
@@ -76,8 +78,8 @@ export default function SensitivitySlider({
         />
       </View>
       <View style={styles.labels}>
-        <Text style={[styles.endLabel, { color: colors.mutedForeground }]}>Quiet</Text>
-        <Text style={[styles.endLabel, { color: colors.mutedForeground }]}>Loud</Text>
+        <Text style={[styles.endLabel, { color: colors.mutedForeground }]}>Any sound</Text>
+        <Text style={[styles.endLabel, { color: colors.mutedForeground }]}>Loud only</Text>
       </View>
     </View>
   );

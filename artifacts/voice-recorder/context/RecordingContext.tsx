@@ -107,6 +107,8 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
   const autoStopRef = useRef<NodeJS.Timeout | null>(null);
   const durationRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef(0);
+  // Consecutive frames above threshold required before triggering (avoids noise spikes)
+  const voiceFramesRef = useRef(0);
   const stateRef = useRef<RecorderState>('idle');
   const sensitivityRef = useRef(-40);
   const isVARef = useRef(false);
@@ -229,14 +231,21 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
       const thresh = sensitivityRef.current;
 
       if (level > thresh) {
+        voiceFramesRef.current++;
+        // Cancel post-buffer if voice returned
         if (postBufferRef.current) {
           clearTimeout(postBufferRef.current);
           postBufferRef.current = null;
         }
-        if (state === 'monitoring') {
+        // Require 3 consecutive frames (~240ms) to confirm real voice, not a noise spike
+        if (voiceFramesRef.current >= 3 && state === 'monitoring') {
+          setRecorderState('voice-detected');
+        }
+        if (state === 'post-buffer') {
           setRecorderState('voice-detected');
         }
       } else {
+        voiceFramesRef.current = 0; // reset on silence
         if (state === 'voice-detected' && !postBufferRef.current) {
           setRecorderState('post-buffer');
           postBufferRef.current = setTimeout(() => {
