@@ -1,0 +1,2 @@
+-keep class com.ahmad.voicerecorder.** { *; }
+-keepattributes *Annotation*
