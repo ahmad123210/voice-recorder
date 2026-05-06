@@ -214,7 +214,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
                     android:max="100"
-                    android:progress="70"
+                    android:progress="30"
                     android:progressTint="@color/primary"
                     android:thumbTint="@color/primary" />
 

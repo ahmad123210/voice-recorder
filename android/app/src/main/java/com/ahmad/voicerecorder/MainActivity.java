@@ -97,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
         timerButton = findViewById(R.id.timerButton);
         buttonHint = findViewById(R.id.buttonHint);
 
-        updateSensitivityFromSeekBar(70);
+        updateSensitivityFromSeekBar(30); // default: 70% sensitive → threshold ~1200
     }
 
     private void setupListeners() {
@@ -136,11 +136,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateSensitivityFromSeekBar(int progress) {
-        // progress=0 → any sound (low threshold), progress=100 → loud only (high threshold)
-        int invertedPct = 100 - progress;
-        sensitivityThreshold = 500 + (int) ((30000 - 500) * invertedPct / 100.0);
+        // Logarithmic mapping:
+        //   progress=0   (left  / "Any sound")  → threshold ~300  (very sensitive)
+        //   progress=100 (right / "Loud only")   → threshold ~20000 (barely triggers)
+        double minThresh = 300.0;
+        double maxThresh = 20000.0;
+        sensitivityThreshold = (int) (minThresh * Math.pow(maxThresh / minThresh, progress / 100.0));
         if (sensitivityLabel != null) {
-            sensitivityLabel.setText(progress + "% sensitive");
+            // higher progress = less sensitive → label shows inverse
+            sensitivityLabel.setText((100 - progress) + "% sensitive");
         }
     }
 
